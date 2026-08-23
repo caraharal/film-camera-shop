@@ -350,9 +350,13 @@ function bindActions(cam) {
   }
   var xianyuBtn = document.getElementById('btn-xianyu');
   if (xianyuBtn) {
-    // 优先用这台相机自己的闲鱼链接，没有则回退到全局链接
-    var link = (cam && cam.xianyuLink) ? cam.xianyuLink : SITE_CONFIG.xianyuLink;
-    xianyuBtn.href = link;
+    if (cam && cam.xianyuLink) {
+      // 用这台相机自己的闲鱼链接
+      xianyuBtn.href = cam.xianyuLink;
+    } else {
+      // 没有填写对应的闲鱼链接，隐藏按钮
+      xianyuBtn.style.display = 'none';
+    }
   }
 }
 

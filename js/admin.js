@@ -229,8 +229,8 @@ function renderFormOverlay(cam, index) {
           '</select></div>' +
         '</div>' +
 
-        '<label>🔗 闲鱼链接（可选，留空则用全局链接）</label>' +
-        '<input type="url" id="f-xianyuLink" value="' + esc(cam.xianyuLink || '') + '" placeholder="https://m.tb.cn/... 这台相机对应的闲鱼链接">' +
+        '<label>🔗 闲鱼链接（选填，留空则不显示闲鱼按钮）</label>' +
+        '<input type="url" id="f-xianyuLink" value="' + esc(cam.xianyuLink || '') + '" placeholder="粘贴这台相机的闲鱼商品链接 https://m.tb.cn/...">' +
 
         '<label>📷 图片</label>' +
         '<div class="admin-images-preview" id="form-images-preview"></div>' +
