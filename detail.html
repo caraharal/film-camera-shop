@@ -7,9 +7,9 @@
   <title>相机详情 — 慢帧时光 film</title>
 
 
-  <link rel="stylesheet" href="css/style.css?v=20260823">
+  <link rel="stylesheet" href="css/style.css?v=20261203">
 </head>
-<body>
+<body class="detail-page">
 
   <!-- ==============================
        Header — 返回按钮 + 相机名称
@@ -20,54 +20,47 @@
   </header>
 
   <!-- ==============================
-       图片轮播（JS 动态渲染）
+       主体内容：桌面端左右两栏（媒体 | 信息）
        ============================== -->
-  <section class="carousel" id="carousel">
-    <!-- JS 填充 -->
-  </section>
+  <main class="detail-main">
 
-  <!-- ==============================
-       视频区域（无视频时自动隐藏）
-       ============================== -->
-  <section class="video-section" id="video-section">
-    <!-- JS 填充 -->
-  </section>
+    <!-- 左栏：图片轮播 + 视频 -->
+    <div class="detail-media">
+      <section class="carousel" id="carousel">
+        <!-- JS 填充 -->
+      </section>
 
-  <!-- ==============================
-       机器信息：名称、品牌、成色
-       ============================== -->
-  <section class="info-section" id="info-section">
-    <!-- JS 填充 -->
-  </section>
+      <!-- 视频区域（无视频时自动隐藏） -->
+      <section class="video-section" id="video-section">
+        <!-- JS 填充 -->
+      </section>
+    </div>
 
-  <!-- ==============================
-       附件清单
-       ============================== -->
-  <section class="accessories-section" id="accessories-section">
-    <!-- JS 填充 -->
-  </section>
+    <!-- 右栏：信息 + 附件 + 描述 + 价格 + 操作 -->
+    <div class="detail-info">
+      <section class="info-section" id="info-section">
+        <!-- JS 填充 -->
+      </section>
 
-  <!-- ==============================
-       详细描述
-       ============================== -->
-  <section class="description-section" id="description-section">
-    <!-- JS 填充 -->
-  </section>
+      <section class="accessories-section" id="accessories-section">
+        <!-- JS 填充 -->
+      </section>
 
-  <!-- ==============================
-       价格大字展示
-       ============================== -->
-  <section class="price-section" id="price-section">
-    <!-- JS 填充 -->
-  </section>
+      <section class="description-section" id="description-section">
+        <!-- JS 填充 -->
+      </section>
 
-  <!-- ==============================
-       操作按钮
-       ============================== -->
-  <section class="action-section">
-    <button class="btn btn-wechat" id="btn-wechat">💬 微信咨询</button>
-    <a class="btn btn-xianyu" id="btn-xianyu" target="_blank" rel="noopener noreferrer">📷 查看样片（闲鱼）</a>
-  </section>
+      <section class="price-section" id="price-section">
+        <!-- JS 填充 -->
+      </section>
+
+      <section class="action-section">
+        <button class="btn btn-wechat" id="btn-wechat">💬 微信咨询</button>
+        <a class="btn btn-xianyu" id="btn-xianyu" target="_blank" rel="noopener noreferrer">📷 查看样片（闲鱼）</a>
+      </section>
+    </div>
+
+  </main>
 
   <!-- ==============================
        Footer — 底部声明

@@ -659,33 +659,113 @@ img::before {
   .price-tag { font-size: 2rem; }
 }
 
-/* 平板及以上 (>= 768px) */
+/* 平板及以上 (>= 768px) — 桌面端适配 */
 @media (min-width: 768px) {
   body {
-    /* 大屏上加一点页面边框阴影 */
-    box-shadow: 0 0 60px rgba(92, 61, 46, 0.1);
+    /* 桌面端放宽容器宽度，居中显示，并加页面边框阴影 */
+    max-width: 960px;
+    box-shadow: 0 0 60px rgba(92, 61, 46, 0.12);
   }
 
+  /* ---- 首页：头部更大 ---- */
+  .site-header {
+    padding: 56px var(--space-md) var(--space-xl);
+  }
+  .site-logo { font-size: 2.5rem; }
+  .site-subtitle { font-size: 0.95rem; }
+
+  /* ---- 首页：相机列表两列网格 ---- */
   .camera-list {
     display: grid;
     grid-template-columns: 1fr 1fr;
+    gap: var(--space-lg);
+    padding: 0 var(--space-lg) var(--space-xl);
+  }
+  .camera-card { margin-bottom: 0; }
+
+  /* ---- 首页：问卷入口横幅居中收窄 ---- */
+  .quiz-banner {
+    max-width: 560px;
+    margin: 0 auto var(--space-lg);
+  }
+
+  /* ---- 详情页：左右两栏布局 ---- */
+  .detail-main {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: var(--space-xl);
+    align-items: start;
+    padding: 0 var(--space-lg) var(--space-xl);
+  }
+  .detail-media {
+    display: flex;
+    flex-direction: column;
     gap: var(--space-md);
   }
-
-  .camera-card {
-    margin-bottom: 0;
+  .detail-info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+  /* 详情页各区块在栏内不再各自留横向内边距，统一由 .detail-main 控制 */
+  .detail-page .video-section,
+  .detail-page .info-section,
+  .detail-page .accessories-section,
+  .detail-page .description-section,
+  .detail-page .price-section,
+  .detail-page .action-section {
+    padding: 0;
+  }
+  .detail-page .detail-header,
+  .detail-page .site-footer {
+    padding-left: var(--space-lg);
+    padding-right: var(--space-lg);
+  }
+  /* 错误页（相机未找到）在详情页占满整行 */
+  .detail-main > .error-state {
+    grid-column: 1 / -1;
   }
 
+  /* 附件清单三列 */
   .accessories-list {
     grid-template-columns: 1fr 1fr 1fr;
   }
 
+  /* 操作按钮横排 */
   .action-section {
     flex-direction: row;
   }
+  .btn { flex: 1; }
 
-  .btn {
-    flex: 1;
+  /* ---- 问卷弹窗：桌面端居中显示为模态框 ---- */
+  .quiz-overlay {
+    align-items: center;
+  }
+  .quiz-card {
+    border-radius: var(--radius-lg);
+    max-width: 560px;
+    max-height: 88vh;
+  }
+  .quiz-card-results {
+    max-height: 88vh;
+  }
+
+  /* ---- 管理后台弹窗：桌面端居中显示 ---- */
+  .admin-form-overlay {
+    align-items: center;
+  }
+  .admin-form-card {
+    border-radius: var(--radius-lg);
+  }
+}
+
+/* 大屏 (>= 1024px) — 首页相机列表三列 */
+@media (min-width: 1024px) {
+  body { max-width: 1120px; }
+
+  .camera-list {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-xl);
   }
 }
 
